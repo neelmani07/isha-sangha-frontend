@@ -55,7 +55,7 @@ export function InitiativesPage() {
   return (
     <main className="font-body text-ink">
       <section className="relative isolate overflow-hidden bg-teal-texture pt-[var(--header-h)] text-cream clip-slant-bottom">
-        <BackdropPhoto photo={sitePhotos.sadhguru} variant="fade-right" position="35% 25%" className="-z-10 opacity-70" />
+        <BackdropPhoto photo={sitePhotos.adiyogiStatue} variant="fade-right" position="center 35%" className="-z-10 opacity-70" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-deep via-teal-deep/75 to-transparent md:via-teal-deep/40" />
         <div className="mx-auto max-w-6xl px-4 pb-36 pt-14 sm:px-6 sm:pt-24 lg:px-8">
           <div className="max-w-xl">

@@ -32,7 +32,7 @@ export function ShopPage() {
   return (
     <main className="font-body text-ink">
       <section className="relative isolate overflow-hidden bg-maroon-dark pt-[var(--header-h)] text-cream">
-        <BackdropPhoto photo={sitePhotos.trimurti} variant="fade-right" position="center 55%" className="-z-10 opacity-75" />
+        <BackdropPhoto photo={sitePhotos.sarvaDharmaSthamba} variant="fade-right" position="center 55%" className="-z-10 opacity-75" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-maroon-dark via-maroon-dark/80 to-transparent" />
         <div className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pt-24 lg:px-8">
           <div className="max-w-xl">

@@ -45,22 +45,20 @@ export const sitePhotos = {
     // Provided by the site team for Devi stories.
     credit: null,
   },
-  sadhguru: {
-    src: '/images/ashram/sadhguru.jpg',
-    alt: 'Sadhguru',
-    // Provided by the site team (photo area of a quote card, text cropped off).
-    credit: null,
+  adiyogiStatue: {
+    src: commons('4/4e', 'Adiyogi_at_Isha_Yoga_Centre.jpg'),
+    alt: 'The Adiyogi statue at the Isha Yoga Centre, with visitors at its base',
+    credit: { author: 'Vishyvishal14', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Adiyogi_at_Isha_Yoga_Centre.jpg' },
   },
   nandi: {
     src: commons('2/2c', 'Isha_Yoga_Center_-_Bull.jpg'),
     alt: 'Nandi at the Isha Yoga Centre',
     credit: { author: 'Natesh Ramasamy', license: 'CC BY 2.0', source: 'https://commons.wikimedia.org/wiki/File:Isha_Yoga_Center_-_Bull.jpg' },
   },
-  trimurti: {
-    src: '/images/ashram/trimurti.jpg',
-    alt: 'The Trimurti relief at the Isha Yoga Centre, lit with lamps under a full moon',
-    // Provided by the site team (watermark cropped off).
-    credit: null,
+  sarvaDharmaSthamba: {
+    src: commons('d/d3', 'Dhyanalinga_Sarva_Dharma_Sthamba.JPG'),
+    alt: 'The carved Sarva Dharma Sthamba pillar at the Dhyanalinga entrance',
+    credit: { author: 'Balajijagadesh', license: 'CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Dhyanalinga_Sarva_Dharma_Sthamba.JPG' },
   },
   yogiNaga: {
     src: '/images/ashram/yogi-naga.jpg',
