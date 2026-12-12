@@ -11,7 +11,7 @@ export const initiativesApi = {
 
 /** Ready-to-use contact links for an initiative, in the order supporters usually prefer. */
 export function contactLinks(initiative: Initiative) {
-  const message = encodeURIComponent(`Namaskaram! I found "${initiative.title}" on Isha Sangha and would like to help.`);
+  const message = encodeURIComponent(`Namaskaram! I found "${initiative.title}" on Sadhaka Sangha and would like to help.`);
   return [
     initiative.contactWhatsapp && { key: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${initiative.contactWhatsapp}?text=${message}` },
     initiative.contactEmail && {

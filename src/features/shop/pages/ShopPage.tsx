@@ -81,7 +81,7 @@ export function ShopPage() {
           <div>
             <TwoToneHeading title="Shop rules" subtitle="so the shop stays simple and honest" />
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              A volunteer reviews every listing before it appears. Isha Sangha is a community site and is not part of Isha
+              A volunteer reviews every listing before it appears. Sadhaka Sangha is a community site and is not part of Isha
               Foundation; we do not check quality or handle disputes.
             </p>
           </div>

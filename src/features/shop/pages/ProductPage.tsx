@@ -66,7 +66,7 @@ export function ProductPage() {
                 })}
               </div>
               <p className="mt-4 text-xs leading-relaxed text-muted">
-                Payment and delivery are agreed directly with the seller. Isha Sangha does not take payment and is not part of
+                Payment and delivery are agreed directly with the seller. Sadhaka Sangha does not take payment and is not part of
                 Isha Foundation.
               </p>
             </div>

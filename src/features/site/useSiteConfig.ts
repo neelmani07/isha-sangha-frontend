@@ -19,7 +19,7 @@ export type SiteConfig = {
 
 // Used until the backend answers (or if it is unreachable), so the shell always renders.
 const fallbackSiteConfig: SiteConfig = {
-  name: 'Isha Sangha',
+  name: 'Sadhaka Sangha',
   tagline: 'A community of meditators, volunteers and seekers',
   contactEmail: '',
   organization: { legalName: '', registrationNumber: '', taxExemption: '', address: '' },
