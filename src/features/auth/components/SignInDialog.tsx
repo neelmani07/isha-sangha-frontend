@@ -1,5 +1,6 @@
 import { ArrowLeft, Mail, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { IshaWorldLogo } from '../../../components/brand/IshaWorldLogo';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Form';
@@ -23,6 +24,7 @@ export function SignInDialog({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [agreed, setAgreed] = useState(false);
   const firstFieldRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -65,13 +67,13 @@ export function SignInDialog({
     event.preventDefault();
     if (step.kind !== 'code') return;
     void run(async () => {
-      onSignedIn(await authApi.verifyOtp(step.email, code.trim()));
+      onSignedIn(await authApi.verifyOtp(step.email, code.trim(), agreed));
     });
   }
 
   function handleGoogle(credential: string) {
     void run(async () => {
-      onSignedIn(await authApi.google(credential));
+      onSignedIn(await authApi.google(credential, agreed));
     });
   }
 
@@ -107,9 +109,35 @@ export function SignInDialog({
 
         {step.kind === 'email' ? (
           <div className="mt-6 space-y-5">
+            <label className="flex items-start gap-3 rounded-md border border-border bg-cream/60 p-3 text-left text-sm leading-5 text-ink/80">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-saffron"
+                checked={agreed}
+                onChange={(event) => setAgreed(event.target.checked)}
+              />
+              <span>
+                I am 18 or older and I agree to the{' '}
+                <Link to="/terms" target="_blank" className="font-semibold text-saffron-dark underline-offset-2 hover:underline">
+                  Terms of Use
+                </Link>{' '}
+                and{' '}
+                <Link to="/privacy" target="_blank" className="font-semibold text-saffron-dark underline-offset-2 hover:underline">
+                  Privacy Policy
+                </Link>
+                .
+              </span>
+            </label>
             {site.googleClientId && (
               <>
-                <GoogleSignInButton clientId={site.googleClientId} onCredential={handleGoogle} />
+                {/* Google's button cannot be disabled, so it stays inert until the box above is ticked. */}
+                <div
+                  className={agreed ? '' : 'pointer-events-none opacity-40'}
+                  aria-disabled={!agreed}
+                  title={agreed ? undefined : 'Tick the box above first'}
+                >
+                  <GoogleSignInButton clientId={site.googleClientId} onCredential={handleGoogle} />
+                </div>
                 <div className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-muted">
                   <span className="h-px flex-1 bg-border" />
                   or
@@ -131,7 +159,7 @@ export function SignInDialog({
                   placeholder="you@example.com"
                 />
               </label>
-              <Button type="submit" className="w-full" disabled={busy || !email.trim()}>
+              <Button type="submit" className="w-full" disabled={busy || !email.trim() || !agreed}>
                 <Mail size={16} />
                 {busy ? 'Sending…' : 'Email me a sign-in code'}
               </Button>

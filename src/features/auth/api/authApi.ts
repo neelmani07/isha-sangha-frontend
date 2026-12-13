@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from '../../../api/apiClient';
+import { apiDelete, apiGet, apiPost } from '../../../api/apiClient';
 
 export type AppUser = {
   id: number;
@@ -14,7 +14,10 @@ export type AuthResponse = {
 
 export const authApi = {
   me: () => apiGet<AppUser>('/auth/me'),
-  google: (credential: string) => apiPost<AuthResponse>('/auth/google', { credential }),
+  google: (credential: string, termsAccepted: boolean) => apiPost<AuthResponse>('/auth/google', { credential, termsAccepted }),
   requestOtp: (email: string) => apiPost<{ email: string; expiresInSeconds: number }>('/auth/otp/request', { email }),
-  verifyOtp: (email: string, code: string) => apiPost<AuthResponse>('/auth/otp/verify', { email, code }),
+  verifyOtp: (email: string, code: string, termsAccepted: boolean) =>
+    apiPost<AuthResponse>('/auth/otp/verify', { email, code, termsAccepted }),
+  /** Deletes the account and everything the member added. Cannot be undone. */
+  deleteAccount: () => apiDelete<null>('/me/account'),
 };

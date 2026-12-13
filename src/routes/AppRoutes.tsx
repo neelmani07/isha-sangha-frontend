@@ -11,6 +11,7 @@ import { CityPage } from '../features/city/pages/CityPage';
 import { DonatePage } from '../features/donate/pages/DonatePage';
 import { ExplorePage } from '../features/explore/pages/ExplorePage';
 import { FeedbackPage } from '../features/feedback/pages/FeedbackPage';
+import { LegalPage } from '../features/legal/pages/LegalPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { SearchPage } from '../features/search/pages/SearchPage';
 import { StoriesPage } from '../features/stories/pages/StoriesPage';
@@ -74,6 +75,9 @@ export function AppRoutes() {
         <Route path="me" element={<MyAccountPage />} />
 
         <Route path="feedback" element={<FeedbackPage />} />
+        <Route path="disclaimer" element={<LegalPage doc="disclaimer" />} />
+        <Route path="terms" element={<LegalPage doc="terms" />} />
+        <Route path="privacy" element={<LegalPage doc="privacy" />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route path="admin" element={<AdminDashboardPage />} />

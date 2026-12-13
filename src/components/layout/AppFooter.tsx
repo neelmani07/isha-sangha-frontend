@@ -59,7 +59,14 @@ export function AppFooter() {
             </nav>
           ))}
         </div>
-        <p className="mt-12 border-t border-cream/10 pt-6 text-xs leading-5 text-cream/50">{site.disclaimer}</p>
+        <div className="mt-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t border-cream/10 pt-6">
+          <p className="max-w-3xl text-xs leading-5 text-cream/50">{site.disclaimer}</p>
+          <nav className="flex gap-5 text-xs text-cream/60" aria-label="Legal">
+            <Link className="hover:text-cream" to="/disclaimer">Disclaimer</Link>
+            <Link className="hover:text-cream" to="/terms">Terms of Use</Link>
+            <Link className="hover:text-cream" to="/privacy">Privacy Policy</Link>
+          </nav>
+        </div>
         {photoCredits.length > 0 && (
           <p className="mt-3 text-[11px] leading-5 text-cream/40">
             Photos via Wikimedia Commons:{' '}

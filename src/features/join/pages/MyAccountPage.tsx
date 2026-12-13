@@ -1,8 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, CheckCircle2, Clock, Eye, EyeOff, PenLine, Plus, XCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import { ArrowRight, CheckCircle2, Clock, Eye, EyeOff, PenLine, Plus, Trash2, XCircle } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { ApiError } from '../../../api/apiClient';
 import { symbolFor } from '../../../components/maps/mapSymbols';
+import { authApi } from '../../auth/api/authApi';
 import { useAuth } from '../../auth/context/AuthContext';
 import { joinApi, type ListingKind, type ListingStatus, type MyListing } from '../api/joinApi';
 import { JoinLayout } from '../components/JoinLayout';
@@ -89,6 +91,8 @@ export function MyAccountPage() {
             {listings.data?.map((listing) => <ListingRow key={`${listing.kind}-${listing.id}`} listing={listing} />)}
           </div>
         </section>
+
+        {user && <DeleteAccountSection />}
       </div>
     </JoinLayout>
   );
@@ -125,5 +129,66 @@ function ListingRow({ listing }: { listing: MyListing }) {
         )}
       </div>
     </div>
+  );
+}
+
+/** Lets a member delete their account and everything they added, as the Privacy Policy promises. */
+function DeleteAccountSection() {
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function deleteAccount() {
+    setBusy(true);
+    setError(null);
+    try {
+      await authApi.deleteAccount();
+      signOut();
+      queryClient.clear();
+      navigate('/', { replace: true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Your account could not be deleted. Please try again.');
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="border-t border-border pt-8">
+      <h2 className="font-display text-2xl">Delete your account</h2>
+      <p className="mt-2 max-w-2xl text-sm text-muted">
+        This removes your account, your meditator profile, everything you have submitted (centres, teachers, initiatives,
+        stories, resources and shop items, with their photos and proof documents) and your likes and support. It cannot be
+        undone. Cities you added stay on the map. See the{' '}
+        <Link to="/privacy" className="font-semibold text-saffron-dark hover:text-saffron">Privacy Policy</Link>.
+      </p>
+      {confirming ? (
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-ember/30 bg-saffron-light/60 p-4">
+          <p className="text-sm font-semibold text-ember">Delete your account and everything you added?</p>
+          <button
+            type="button"
+            onClick={() => void deleteAccount()}
+            disabled={busy}
+            className="inline-flex items-center gap-2 rounded-md bg-ember px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
+          >
+            <Trash2 size={15} /> {busy ? 'Deleting…' : 'Yes, delete everything'}
+          </button>
+          <button type="button" onClick={() => setConfirming(false)} disabled={busy} className="text-sm font-semibold text-muted hover:text-ink">
+            Cancel
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setConfirming(true)}
+          className="mt-4 inline-flex items-center gap-2 rounded-md border border-ember/40 px-4 py-2 text-sm font-semibold text-ember hover:bg-saffron-light/60"
+        >
+          <Trash2 size={15} /> Delete my account
+        </button>
+      )}
+      {error && <p role="alert" className="mt-3 text-sm text-ember">{error}</p>}
+    </section>
   );
 }
